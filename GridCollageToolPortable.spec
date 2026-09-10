@@ -31,6 +31,7 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name='GridCollageToolPortable',
+    version='version_info_portable.txt',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

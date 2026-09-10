@@ -20,6 +20,8 @@ SUPPORTED_TYPES = (
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 CROP_HIT_TOLERANCE = 18
+APP_NAME = "Grid Collage Tool"
+APP_VERSION = "1.0.1"
 
 
 def sort_cells_by_aspect(cells: Iterable["CellImage"]) -> list["CellImage"]:
@@ -310,7 +312,7 @@ class GridCollageApp:
             self.dnd_files_type = DND_FILES
         except Exception:
             self.root = tk.Tk()
-        self.root.title("宫格原像素拼图工具")
+        self.root.title(f"宫格原像素拼图工具 v{APP_VERSION}")
         self.root.geometry("1240x820")
         self.root.minsize(980, 680)
 
@@ -357,7 +359,7 @@ class GridCollageApp:
 
         ttk.Button(toolbar, text="加入图片", command=self.add_images).grid(row=0, column=0, padx=(0, 8))
         ttk.Button(toolbar, text="替换当前格", command=self.replace_selected).grid(row=0, column=1, padx=(0, 8))
-        ttk.Button(toolbar, text="清空当前格", command=self.clear_selected).grid(row=0, column=2, padx=(0, 14))
+        ttk.Button(toolbar, text="清空所有格", command=self.clear_all_cells).grid(row=0, column=2, padx=(0, 14))
 
         ttk.Label(toolbar, text="宫格").grid(row=0, column=3, padx=(0, 6))
         size_combo = ttk.Combobox(
@@ -439,7 +441,7 @@ class GridCollageApp:
         status.grid(row=0, column=0, sticky="ew")
         creator = ttk.Label(
             footer,
-            text="MARIOZHAOFAN  mariozhaofan@gmail.com",
+            text=f"MARIOZHAOFAN  mariozhaofan@gmail.com  v{APP_VERSION}",
             anchor="e",
             padding=(10, 5),
             foreground="#4b5563",
@@ -552,8 +554,12 @@ class GridCollageApp:
         self.project.auto_no_white_dimensions()
         self.refresh_all()
 
-    def clear_selected(self) -> None:
-        self.delete_selected_cells()
+    def clear_all_cells(self) -> None:
+        self.project.cells = [None] * (self.project.rows * self.project.cols)
+        self.selected_cells.clear()
+        self.first_input_path = None
+        self.preview_cache.clear()
+        self.refresh_all()
 
     def change_grid_size(self) -> None:
         value = self.grid_size_var.get()
@@ -1310,6 +1316,7 @@ def run_self_test(output_path: Path) -> None:
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Desktop grid collage tool")
+    parser.add_argument("--version", action="version", version=f"{APP_NAME} {APP_VERSION}")
     parser.add_argument("--self-test", type=Path, help="Render a 2x2 sample collage to the given path and exit.")
     return parser.parse_args(argv)
 

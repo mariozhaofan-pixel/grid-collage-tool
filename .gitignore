@@ -2,8 +2,10 @@ __pycache__/
 *.py[cod]
 build/
 build_portable/
+build*/
 dist/
 release/
+release*/
 .pytest_cache/
 .venv/
 venv/

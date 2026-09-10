@@ -2,6 +2,8 @@
 
 Lightweight Windows desktop tool for making pixel-conscious grid collages.
 
+Current version: **1.0.1**
+
 Creator: **MARIOZHAOFAN**
 Contact: **mariozhaofan@gmail.com**
 
@@ -16,6 +18,7 @@ Contact: **mariozhaofan@gmail.com**
 - `Alt + drag` an image onto another cell to swap positions.
 - `Ctrl + click` grid cells to multi-select.
 - `Delete` or `Backspace` clears selected cells.
+- `清空所有格` removes every image while preserving the current grid layout.
 - When cells are selected, adding or dragging images fills those selected cells.
 - Save as PNG, JPG, or WebP.
 - Save dialog defaults to the first imported image name plus `_collage`.
@@ -31,13 +34,13 @@ python grid_collage_app.py
 
 ```powershell
 python -m pip install pyinstaller pillow tkinterdnd2
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name GridCollageTool --collect-all tkinterdnd2 --collect-all PIL grid_collage_app.py
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name GridCollageTool --version-file version_info.txt --collect-all tkinterdnd2 --collect-all PIL grid_collage_app.py
 ```
 
 For a faster-starting portable folder build:
 
 ```powershell
-python -m PyInstaller --noconfirm --clean --onedir --windowed --name GridCollageToolPortable --collect-all tkinterdnd2 --collect-all PIL grid_collage_app.py
+python -m PyInstaller --noconfirm --clean --onedir --windowed --name GridCollageToolPortable --version-file version_info_portable.txt --collect-all tkinterdnd2 --collect-all PIL grid_collage_app.py
 ```
 
 ## Notes
